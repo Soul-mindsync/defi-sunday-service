@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Défi 5 jours — Sunday Service · Unfiltered Love</title>
+<meta name="description" content="5 jours pour voir clair sur ce qui se rejoue, encore et encore, dans tes relations. Cohorte gratuite, démarre dimanche 5 juillet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0A08; --panel:#15110D; --line:#2A231C;
+    --ink:#F5EFE6; --mut:#A89B8C; --terra:#C86E4B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:0 22px}
+  /* HERO */
+  header{padding:64px 0 0;text-align:center}
+  .brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-bottom:40px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);border:1px solid rgba(200,110,75,.35);border-radius:999px;padding:6px 14px;margin-bottom:26px}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,8vw,58px);line-height:1.04;letter-spacing:-.01em;margin-bottom:22px}
+  h1 em{font-style:italic;color:var(--terra)}
+  .sub{color:var(--mut);font-size:clamp(16px,4vw,18px);max-width:480px;margin:0 auto 38px}
+  /* FORM CARD */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;margin:0 auto;max-width:440px;text-align:left}
+  .card h2{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;text-align:center;margin-bottom:4px}
+  .card .urg{text-align:center;color:var(--terra);font-size:13px;font-weight:500;margin-bottom:22px;letter-spacing:.02em}
+  label{display:block;font-size:12px;letter-spacing:.04em;color:var(--mut);margin:0 0 6px 2px;text-transform:uppercase}
+  input{width:100%;background:#0D0A08;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:16px;padding:13px 15px;margin-bottom:16px;outline:none;transition:border-color .15s}
+  input:focus{border-color:var(--terra)}
+  button{width:100%;background:var(--terra);color:#160d08;font-family:inherit;font-weight:600;font-size:16px;letter-spacing:.01em;border:none;border-radius:10px;padding:15px;cursor:pointer;transition:filter .15s,transform .05s}
+  button:hover{filter:brightness(1.07)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.6;cursor:default}
+  .fine{text-align:center;color:var(--mut);font-size:12px;margin-top:14px;line-height:1.5}
+  .msg{display:none;text-align:center;font-size:15px;padding:8px 0 0}
+  .msg.err{color:#E08a6a}
+  /* THANK YOU STATE */
+  #thanks{display:none;text-align:center}
+  #thanks .tick{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--terra);margin-bottom:8px}
+  #thanks h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:12px}
+  #thanks p{color:var(--mut);font-size:16px;max-width:380px;margin:0 auto}
+  /* BENEFITS */
+  .benefits{margin:64px 0 0}
+  .benefits .b{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+  .benefits .b:last-child{border-bottom:1px solid var(--line)}
+  .benefits .n{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--terra);flex:none;width:30px}
+  .benefits .bt{font-weight:600;font-size:15.5px;margin-bottom:3px}
+  .benefits .bd{color:var(--mut);font-size:14px}
+  /* QUOTE */
+  .quote{margin:58px 0;text-align:center}
+  .quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(21px,5vw,27px);line-height:1.35;color:var(--ink)}
+  .quote span{display:block;margin-top:14px;font-family:'Inter';font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  /* FINAL CTA */
+  .final{text-align:center;padding:14px 0 0}
+  .final a{display:inline-block;background:var(--terra);color:#160d08;font-weight:600;text-decoration:none;border-radius:10px;padding:15px 34px;font-size:16px}
+  footer{text-align:center;color:var(--mut);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:64px 0 48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Unfiltered Love</div>
+    <span class="eyebrow">Cohorte gratuite · démarre dim. 5 juillet</span>
+    <h1>5 jours pour voir clair sur ce qui se <em>rejoue</em> dans tes histoires.</h1>
+    <p class="sub">Tu fais de ton mieux, et pourtant les mêmes scènes reviennent. Le même nœud, le même silence, la même peur. En 5 jours, un rendez-vous par jour, on te montre exactement ce qui se passe — et pourquoi.</p>
+
+    <!-- FORM -->
+    <div class="card" id="formCard">
+      <h2>Réserve ta place</h2>
+      <div class="urg">Places limitées · la prochaine cohorte démarre le 5 juillet</div>
+      <form id="optin">
+        <label for="first_name">Ton prénom</label>
+        <input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
+        <label for="email">Ton email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <button type="submit" id="submitBtn">Je réserve ma place</button>
+        <div class="msg err" id="errMsg">Un souci s'est glissé là — réessaie dans un instant.</div>
+        <div class="fine">Gratuit. On t'envoie tout par email. Désinscription en un clic.</div>
+      </form>
+    </div>
+
+    <!-- THANK YOU -->
+    <div class="card" id="thanks">
+      <div class="tick">✓</div>
+      <h2>Ta place est réservée.</h2>
+      <p>C'est noté — on revient vers toi très vite, personnellement. Rendez-vous le 5 juillet pour commencer. 🤍</p>
+    </div>
+  </header>
+
+  <section class="benefits">
+    <div class="b"><div class="n">01</div><div><div class="bt">Tu vois le schéma</div><div class="bd">Ce qui se répète d'une histoire à l'autre, enfin nommé. Pas une théorie — ta scène à toi.</div></div></div>
+    <div class="b"><div class="n">02</div><div><div class="bt">Tu comprends d'où ça vient</div><div class="bd">Des mécanismes nés quand tu étais petite. Intelligents à l'époque. Encore actifs aujourd'hui.</div></div></div>
+    <div class="b"><div class="n">03</div><div><div class="bt">Un geste concret par jour</div><div class="bd">Pas de la théorie qui s'oublie. Une chose simple à faire, chaque jour, qui change ce que tu vis.</div></div></div>
+  </section>
+
+  <section class="quote">
+    <p>"J'ai compris en 5 jours ce que des années de thérapie n'avaient pas réussi à me dire clairement."</p>
+    <span>Une participante</span>
+  </section>
+
+  <section class="final">
+    <a href="#optin">Réserver ma place →</a>
+  </section>
+
+  <footer>Lou &amp; Kaaye · Unfiltered Love</footer>
+</div>
+
+<script>
+  // Make webhook endpoint (capture → Kit tag + confirmation, CRM, Slack). Replaced at deploy.
+  var WEBHOOK_URL = "https://hook.us2.make.com/1u30oqhnoxkdflkfrtu0yyylkryeeuk2";
+  var form = document.getElementById('optin');
+  var btn = document.getElementById('submitBtn');
+  var err = document.getElementById('errMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display='none';
+    btn.disabled=true; btn.textContent='Une seconde…';
+    var payload = {
+      first_name: document.getElementById('first_name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      source: 'defi-optin-page'
+    };
+    fetch(WEBHOOK_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('bad status');
+      document.getElementById('formCard').style.display='none';
+      document.getElementById('thanks').style.display='block';
+      document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Je réserve ma place';
+      err.style.display='block';
+    });
+  });
+</script>
+</body>
+</html>
